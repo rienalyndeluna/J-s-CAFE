@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  color: #24231f;
+  background: #f5f5f3;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+
+.surface {
+  border: 1px solid #eeece8;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgb(34 31 25 / 3%);
+}
+
+@layer components {
+  .field {
+    width: 100%;
+    border: 1px solid #e6e3de;
+    border-radius: 9px;
+    background: white;
+    padding: 10px 12px;
+    color: #292722;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .field:focus { border-color: #c98b46; box-shadow: 0 0 0 3px rgb(201 139 70 / 13%); }
+}
+
+.primary-button {
+  border-radius: 9px;
+  background: #191918;
+  color: white;
+  padding: 10px 16px;
+  font-weight: 600;
+  transition: background .15s, transform .15s;
+}
+.primary-button:hover { background: #373630; }
+.primary-button:active { transform: translateY(1px); }
+
+.status-pill { display: inline-flex; align-items: center; border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 700; }
+.status-available, .status-served, .status-paid, .status-active { background: #e6f7ed; color: #29834b; }
+.status-pending, .status-reserved, .status-low { background: #fff3d8; color: #a56a11; }
+.status-occupied, .status-cancelled, .status-unpaid, .status-out { background: #fde7e6; color: #bc4e47; }
+.status-preparing, .status-scheduled { background: #fff3d8; color: #a56a11; }
+.status-on-the-way { background: #eaf0fb; color: #5674ac; }
+.status-delivered, .status-completed { background: #e6f7ed; color: #29834b; }
+.status-failed, .status-missed { background: #fde7e6; color: #bc4e47; }
+.status-preparing, .status-scheduled, .status-on-the-way { background: #eaf0fb; color: #5674ac; }
+.status-delivered, .status-completed { background: #e6f7ed; color: #29834b; }
+.status-failed, .status-missed { background: #fde7e6; color: #bc4e47; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
